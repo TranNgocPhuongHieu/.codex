@@ -1,0 +1,60 @@
+# Credentials and local environment
+/.env
+/.env.*
+/auth*.json
+/*credential*.json
+/*token*.json
+/*.pem
+/*.key
+/*.p12
+
+# Local configuration and machine-specific overlays
+/local.config.toml
+/*.config.toml
+/*.local.toml
+/*.local.json
+/mcp/
+/mcp-oauth-locks/
+/mcp*.local.*
+
+# Runtime state, transcripts, and temporary files
+/history.jsonl
+/session_index.jsonl
+/sessions/
+/archived_sessions/
+/attachments/
+/memories/
+/shell_snapshots/
+/thread-writer-locks/
+/ipc/
+/tmp/
+/.tmp/
+/*.sqlite*
+/installation_id
+/version.json
+/.sandbox_migration
+/.personality_migration
+/logs/
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/*.bak.*
+/.config.toml.*
+*.tmp
+*.swp
+*.swo
+*.orig
+*.rej
+*~
+
+# Downloaded or system-managed content
+/cache/
+/plugins/
+/vendor_imports/
+/skills/.system/
+
+# Current local-only rules and legacy notification entrypoint
+/rules/default.rules
+/9remote-notify.sh

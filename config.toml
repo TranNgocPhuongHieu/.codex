@@ -1,0 +1,60 @@
+model_catalog_json = "custom_models.json"
+
+model = "gpt-5.6-terra"
+model_provider = "9router"
+model_reasoning_effort = "max"
+service_tier = "fast"
+
+model_context_window = 500000
+model_auto_compact_token_limit = 440000
+approvals_reviewer = "user"
+
+
+# 9Remote notification
+notify = ["bash", "scripts/9remote-notify.sh", "9remote"]
+[model_providers.9router]
+name = "GPT via 9Router"
+base_url = "https://9router.trnhieu.dev/v1"
+env_key = "ROUTER9_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+
+[features]
+apps = true
+multi_agent = true
+personality = true
+shell_snapshot = true
+unified_exec = true
+guardian_approval = true
+prevent_idle_sleep = true
+memories = true
+goals = true
+hooks = true
+remote_models = false
+
+[sandbox_workspace_write]
+network_access = true
+
+# Public, credential-free MCP integration retained in the portable config.
+[mcp_servers.openaiDeveloperDocs]
+url = "https://developers.openai.com/mcp"
+
+[tui]
+status_line = [
+  "model-with-reasoning",
+  "context-remaining",
+  "current-dir",
+  "model-name",
+  "git-branch",
+  "context-used",
+  "context-window-size",
+  "used-tokens",
+  "total-tokens"
+]
+
+[tui.model_availability_nux]
+"gpt-5.6-sol" = 4
+
+[plugins."codex-security@openai-api-curated"]
+enabled = true
